@@ -244,7 +244,7 @@ async function preview(){
 ["amount","vpa","hour"].forEach(i=>$("#"+i).addEventListener("input",()=>{if(i==="vpa")$("#cat").value="";delete $("#cat").dataset.auto;preview()}));
 $("#cat").addEventListener("change",()=>{delete $("#cat").dataset.auto;preview()});
 
-document.querySelectorAll(".chip").forEach(b=>b.onclick=async()=>{
+document.querySelectorAll(".chip[data-s]").forEach(b=>b.onclick=async()=>{
  const r=await api("scenario/"+b.dataset.s,{});$("#vpa").value=r.vpa;$("#amount").value=r.amount;$("#hour").value=r.hour;$("#cat").value="";
  drawState(r.state);await preview();$("#step").textContent="Check the friction engine below, then press Pay";window.scrollTo(0,0);
 });
