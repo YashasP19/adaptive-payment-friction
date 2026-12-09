@@ -18,3 +18,11 @@ Prototype for a college demo: a system that adapts the amount of friction (check
 ## Status
 
 Early prototype. Repository is private for now.
+
+## Run the college prototype
+
+```
+mvn install                         # build + run tests (needs Java 17, Maven)
+cd app && mvn javafx:run            # demo app (see the "Demo scenarios" tab)
+cd friction-policy && mvn exec:java # simulation -> dataset/*.csv, docs/simulation_chart.png
+```
