@@ -26,3 +26,11 @@ mvn install                         # build + run tests (needs Java 17, Maven)
 cd app && mvn javafx:run            # demo app (see the "Demo scenarios" tab)
 cd friction-policy && mvn exec:java # simulation -> dataset/*.csv, docs/simulation_chart.png
 ```
+
+## Web version (opens on a phone)
+
+```
+mvn install -DskipTests
+cd web && mvn spring-boot:run
+```
+Open `http://localhost:8080` on the laptop, or the `http://<laptop-ip>:8080` address printed in the console on a phone connected to the same Wi-Fi. Spring Boot (Java) serves the REST API and the mobile page; the parser and friction-policy modules are shared with the JavaFX app.
