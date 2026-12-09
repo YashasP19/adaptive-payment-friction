@@ -70,6 +70,12 @@ nav button.on{color:#fff;background:linear-gradient(135deg,#12a373,#0b7a4f);box-
 .go{background:linear-gradient(135deg,#12a373,#0b7a4f);color:#fff;box-shadow:0 8px 20px rgba(11,122,79,.35)}.go:disabled{background:#e3e8e5;color:#9aa8a0;box-shadow:none}.no{background:#eef1ef;color:var(--tx)}
 .opt{display:block;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:8px;font-weight:600;font-size:14px;transition:.2s}.opt.sel{border-color:var(--g);background:var(--soft)}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-100px);background:#0e1f17;color:#fff;padding:13px 20px;border-radius:18px;font-weight:600;font-size:13px;z-index:20;transition:.45s cubic-bezier(.2,.9,.2,1);max-width:92%;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.3)}.toast.on{transform:translateX(-50%) translateY(0)}
+.flow{display:flex;gap:6px;margin:2px 0 14px}.flow div{flex:1;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--mut)}.flow i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center;font-size:11px;flex:none}
+.pyr{padding:0 0 10px}.pyr .chip{padding:7px 12px;font-size:12px;border-radius:14px}
+details.dc{margin:12px 0 16px}details.dc summary{font-size:12px;color:var(--mut);font-weight:600;cursor:pointer;list-style:none}details.dc summary::-webkit-details-marker{display:none}details.dc summary:after{content:" ▾"}
+.rrow{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}.rrow .n{width:70px;font-weight:600}.rrow .b{flex:1;height:8px;background:#e9eeea;border-radius:6px;overflow:hidden}.rrow .b i{display:block;height:100%;background:var(--g2);border-radius:6px}.rrow .v{width:78px;text-align:right;color:var(--mut);font-size:12px}
+.take{background:var(--soft);border:1px solid #cfe6da;color:var(--gd);border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600;margin-top:12px;line-height:1.5}
+.hero.over{background:radial-gradient(circle at 85% 0%,rgba(252,165,165,.3),transparent 55%),linear-gradient(145deg,#a32121,#7f1717 70%,#5c1010)}
 </style></head><body>
 <div id="app">
  <div class="top"><div class="who"><div class="av">Y</div><div><small id="greet">Welcome back</small><b>Yashas</b></div></div><div class="pill"><i></i>Smart friction on</div></div>
@@ -79,18 +85,21 @@ nav button.on{color:#fff;background:linear-gradient(135deg,#12a373,#0b7a4f);box-
  </div>
  <main>
   <section class="view on" id="v-pay">
-   <div class="step" id="step">Pick a scenario or enter a payment</div>
+   <div class="flow"><div><i>1</i>Payment</div><div><i>2</i>Risk check</div><div><i>3</i>Friction</div><div><i>4</i>You decide</div></div>
+   <div class="lbl" style="margin-bottom:4px">Demo scenarios</div>
    <div class="chips">
     <button class="chip" data-s="0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>Late-night food</button>
     <button class="chip" data-s="1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>Rent</button>
     <button class="chip" data-s="2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14h18V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>Repeated buys</button>
    </div>
+   <div class="step" id="step">Tap a demo scenario, or pick a payee and enter an amount</div>
    <div class="card">
     <div class="lbl" style="text-align:center">Amount</div>
     <div class="amt"><span>₹</span><input id="amount" inputmode="decimal" placeholder="0"></div>
     <div class="quick"><button data-q="100">+100</button><button data-q="250">+250</button><button data-q="500">+500</button><button data-q="1000">+1000</button></div>
+    <div class="chips pyr" id="payees"></div>
     <div class="payee"><div class="pa" id="pav">?</div><input id="vpa" placeholder="Pay to  ·  swiggy@icici" autocapitalize="none" autocomplete="off"></div>
-    <div class="two"><div><div class="lbl">Category</div><select id="cat"></select></div><div><div class="lbl">Hour (0–23)</div><input id="hour" type="number" min="0" max="23"></div></div>
+    <details class="dc"><summary id="dsum">Category &amp; time · auto-detected</summary><div class="two"><div><div class="lbl">Category</div><select id="cat"></select></div><div><div class="lbl">Hour (0–23)</div><input id="hour" type="number" min="0" max="23"></div></div></details>
     <button class="pay" id="payBtn">Pay securely</button>
    </div>
    <div class="card">
@@ -107,10 +116,12 @@ nav button.on{color:#fff;background:linear-gradient(135deg,#12a373,#0b7a4f);box-
    <div class="card"><div class="lbl">Activity &amp; decisions</div><div id="txs"></div></div>
   </section>
   <section class="view" id="v-ins">
-   <div class="card"><div class="lbl">Simulation · 40 synthetic users · 30 days</div><svg id="chart" viewBox="0 0 360 220" width="100%" style="margin-top:10px"></svg>
-    <div id="legend" class="reasons"></div>
-    <div class="tiles"><div><span class="lbl">Prompts / user</span><b>10 vs 60</b><div class="sub">adaptive vs uniform</div></div><div><span class="lbl">Essentials</span><b>0 prompts</b><div class="sub">never interrupted</div></div></div>
-    <p class="sub" style="margin-top:14px;max-width:none">Simulated users only. Illustrates the idea; not evidence about real people.</p></div>
+   <div class="card"><div class="lbl">Your impact</div>
+    <div class="tiles"><div><span class="lbl">Saved by friction</span><b id="i-saved">₹0</b></div><div><span class="lbl">Prompts shown</span><b id="i-prompts">0</b></div><div><span class="lbl">You cancelled</span><b id="i-canc">0</b></div><div><span class="lbl">Essentials interrupted</span><b id="i-ess">0</b></div></div>
+    <div class="lbl" style="margin-top:18px">How you respond</div><div id="resp"></div><div class="take" id="adapt" style="display:none"></div></div>
+   <div class="card"><div class="lbl">Does adaptive friction work? · simulation</div><svg id="chart" viewBox="0 0 360 220" width="100%" style="margin-top:10px"></svg>
+    <div id="legend" class="reasons"></div><div class="take" id="take"></div>
+    <p class="sub" style="margin-top:12px;max-width:none">40 synthetic users, 30 days. Illustrates the idea; not evidence about real people.</p></div>
   </section>
   <section class="view" id="v-set">
    <div class="card"><div class="lbl">Monthly discretionary budget (₹)</div><div class="field"><input id="budget" inputmode="numeric"></div>
@@ -134,6 +145,9 @@ const api=(p,b)=>fetch("/api/"+p,b===undefined?{}:{method:"POST",headers:{"Conte
 let timer, last=null;
 $("#cat").innerHTML='<option value="">Auto</option>'+CATS.map(c=>`<option>${c}</option>`).join("");
 $("#hour").value=new Date().getHours();
+const PAYEES=[["Swiggy","swiggy@icici"],["Zomato","zomato@hdfcbank"],["Amazon","amazon@apl"],["Uber","uber@axisbank"],["Metro","dmrc@okaxis"],["Landlord","landlord@okaxis"]];
+$("#payees").innerHTML=PAYEES.map(p=>`<button class="chip" data-v="${p[1]}">${p[0]}</button>`).join("");
+document.querySelectorAll("#payees .chip").forEach(b=>b.onclick=()=>{$("#vpa").value=b.dataset.v;$("#cat").value="";delete $("#cat").dataset.auto;preview();$("#amount").focus()});
 const hr=new Date().getHours();$("#greet").textContent=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
 const ICON={NUDGE:'<path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/>',PAUSE:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',REFLECT:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 2-3 4M12 17h.01"/>'};
 const COL={NONE:"#15803d",NUDGE:"#d69e2e",PAUSE:"#ea6a10",REFLECT:"#d32f2f"};
@@ -143,12 +157,23 @@ $("#ess").innerHTML=CATS.map(c=>`<label class="check">${c[0]+c.slice(1).toLowerC
 
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
 function form(){return{vpa:$("#vpa").value.trim(),amount:parseFloat($("#amount").value)||0,hour:parseInt($("#hour").value)||0,category:$("#cat").value,paid:true}}
+function drawImpact(s){
+ const real=s.entries.filter(e=>e.why!=="seeded"),pr=real.filter(e=>e.level!=="NONE"),ca=pr.filter(e=>!e.paid);
+ $("#i-saved").textContent=inr(ca.reduce((a,e)=>a+e.amount,0));$("#i-prompts").textContent=pr.length;$("#i-canc").textContent=ca.length;
+ $("#i-ess").textContent=real.filter(e=>s.essentials.includes(e.category)&&e.level!=="NONE").length;
+ $("#resp").innerHTML=pr.length?["NUDGE","PAUSE","REFLECT"].map(l=>{const a=pr.filter(e=>e.level===l),c=a.filter(e=>!e.paid).length;return a.length?`<div class="rrow"><span class="n"><span class="badge ${l}" style="font-size:9px;padding:2px 8px">${l}</span></span><span class="b"><i style="width:${c/a.length*100}%"></i></span><span class="v">${c}/${a.length} cancelled</span></div>`:""}).join(""):'<div class="empty">Make a few payments to see how you respond to friction.</div>';
+ const eased=real.some(e=>e.why.includes("Eased")),ad=$("#adapt");ad.style.display=pr.length>=4?"block":"none";
+ ad.textContent=eased?"Adapting: you kept proceeding through the same prompt, so the app eased it to reduce annoyance.":"Learning: if you keep proceeding through a prompt without cancelling, the app will ease it. If prompts help you cancel, it keeps them.";
+}
 function drawState(s){
- countUp($("#left"),Math.max(0,s.left));const u=s.used/s.budget;
+ const u=s.used/s.budget,over=s.left<0;
+ countUp($("#left"),Math.abs(s.left));document.querySelector(".hero .lbl").textContent=over?"Over budget by":"Budget left";
+ document.querySelector(".hero").classList.toggle("over",over);
  $("#hring").className="ring"+(u>1?" over":"");$("#hring .p").style.strokeDashoffset=264*(1-Math.min(1,u));$("#hpct").textContent=Math.round(u*100)+"%";
  $("#hsub").textContent=`${inr(s.used)} of ${inr(s.budget)} used · today ${inr(s.today)}`;
  $("#s-today").textContent=inr(s.today);$("#s-week").textContent=inr(s.week);$("#s-left").textContent=inr(s.left);
  $("#txs").innerHTML=s.entries.filter(e=>e.why!=="seeded").map(e=>`<div class="tx ${e.paid?"":"x"}"><div class="pa">${e.vpa[0]}</div><div class="m"><b>${e.vpa.split("@")[0]}</b><span class="badge ${e.level}">${e.level}</span><small>${e.paid?"Paid":"Cancelled"} · ${e.category} · ${e.why}</small></div><div class="a">${inr(e.amount)}</div></div>`).join("")||'<div class="empty">No payments yet — make one from the Pay tab.</div>';
+ drawImpact(s);
  $("#budget").value=s.budget;document.querySelectorAll("#ess input").forEach(c=>c.checked=s.essentials.includes(c.value));
 }
 async function refresh(){drawState(await api("state"))}
@@ -160,6 +185,7 @@ async function preview(){
  $("#pbadge").className="badge "+d.level;$("#pbadge").textContent=d.level;$("#pscore").textContent=d.score.toFixed(2);gauge(d.level,d.score);
  $("#preasons").innerHTML=d.reasons.map(r=>`<div>${r}</div>`).join("");
  if(!$("#cat").value||$("#cat").dataset.auto){$("#cat").value=d.category;$("#cat").dataset.auto="1"}
+ $("#dsum").innerHTML="Category: "+d.category.toLowerCase()+" · hour "+f.hour+" ▾"
 }
 ["amount","vpa","hour"].forEach(i=>$("#"+i).addEventListener("input",()=>{if(i==="vpa")$("#cat").value="";delete $("#cat").dataset.auto;preview()}));
 $("#cat").addEventListener("change",()=>{delete $("#cat").dataset.auto;preview()});
@@ -209,6 +235,7 @@ async function chart(){
  [1,10,20,30].forEach(d=>s+=`<text x="${X(d-1)}" y="${H-10}" font-size="10" text-anchor="middle" fill="#6a7a71">${d}</text>`);
  for(let c=1;c<=3;c++)s+=`<polyline fill="none" stroke="${col[c-1]}" stroke-width="3" stroke-linejoin="round" points="${rows.map((r,i)=>X(i)+","+Y(r[c])).join(" ")}"/>`;
  s=`<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12a373" stop-opacity=".28"/><stop offset="1" stop-color="#12a373" stop-opacity="0"/></linearGradient></defs>`+s+`<polygon fill="url(#ar)" points="${X(0)},${H-B} ${rows.map((r,i)=>X(i)+","+Y(r[3])).join(" ")} ${X(rows.length-1)},${H-B}"/>`;$("#chart").innerHTML=s;const l=rows[rows.length-1];
+ const sv=Math.round((1-l[3]/l[1])*100),su=Math.round((1-l[2]/l[1])*100);$("#take").textContent=`Adaptive cuts spend ${sv}% vs tracking only, while uniform friction cuts ${su}% but interrupts every payment, including essentials.`;
  $("#legend").innerHTML=nm.map((n,i)=>`<div><b style="color:${col[i]}">●</b> ${n} — <b>${inr(l[i+1])}</b> per user</div>`).join("");
 }
 refresh();

@@ -27,7 +27,23 @@ public class ApiController {
 
     private Decision decide(PayReq r, Category c) {
         var now = LocalDate.now().atTime(r.hour(), 0);
-        return RiskScorer.decide(new PaymentContext(r.amount(), c, r.hour(), ledger.recent(now), ledger.period(now), ledger.budget, ledger.isEssential(c)));
+        Decision d = RiskScorer.decide(new PaymentContext(r.amount(), c, r.hour(), ledger.recent(now), ledger.period(now), ledger.budget, ledger.isEssential(c)));
+        return adapt(d, c, ledger.period(now) + r.amount() > ledger.budget);
+    }
+
+    /** Simple adaptation: if the user has proceeded through 4+ prompts of this level without ever cancelling, ease it by one step. */
+    private Decision adapt(Decision d, Category c, boolean overBudget) {
+        if (d.level() == FrictionLevel.NONE || ledger.isEssential(c) || overBudget) return d;
+        long seen = 0, cancelled = 0;
+        for (var e : ledger.entries) {
+            if (e.why().equals("seeded") || !e.level().equals(d.level().name())) continue;
+            seen++; if (!e.paid()) cancelled++;
+        }
+        if (seen < 4 || cancelled > 0) return d;
+        List<String> why = new ArrayList<>(d.reasons());
+        FrictionLevel lower = FrictionLevel.values()[d.level().ordinal() - 1];
+        why.add("Eased from " + d.level() + ": you proceeded through " + seen + " similar prompts");
+        return new Decision(d.score(), lower, why);
     }
 
     @PostMapping("/preview")

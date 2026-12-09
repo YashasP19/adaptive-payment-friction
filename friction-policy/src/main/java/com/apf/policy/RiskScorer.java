@@ -20,7 +20,8 @@ public final class RiskScorer {
         if (a >= 0.05) { s += a; why.add(String.format("Amount is %.0f%% of your budget", share * 100)); }
 
         double after = c.spentInPeriod() + c.amount();
-        if (after > c.budget()) { s += 0.25; why.add("This would put you over budget"); }
+        boolean over = after > c.budget();
+        if (over) { s += 0.25; why.add(String.format("This puts you \u20B9%.0f over your budget", after - c.budget())); }
         else if (after > 0.8 * c.budget()) { s += 0.10; why.add("Budget would be over 80% used"); }
 
         if (c.hour() >= 23 || c.hour() < 5) { s += 0.25; why.add("Late-night payment"); }
@@ -30,7 +31,9 @@ public final class RiskScorer {
         if (c.category() == Category.FOOD || c.category() == Category.SHOPPING) { s += 0.10; why.add("Discretionary category (" + c.category() + ")"); }
         s = Math.min(1.0, s);
         if (why.isEmpty()) why.add("Low-risk payment");
-        return new Decision(s, levelFor(s), why);
+        FrictionLevel lvl = levelFor(s);
+        if (over && lvl.ordinal() < FrictionLevel.PAUSE.ordinal()) lvl = FrictionLevel.PAUSE; // never let an over-budget payment through silently
+        return new Decision(s, lvl, why);
     }
 
     public static FrictionLevel levelFor(double score) {
