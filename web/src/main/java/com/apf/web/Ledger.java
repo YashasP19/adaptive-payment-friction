@@ -3,10 +3,8 @@ package com.apf.web;
 import com.apf.parser.Category;
 import java.time.*;
 import java.util.*;
-import org.springframework.stereotype.Component;
 
 /** In-memory payment log + settings for the single demo user. */
-@Component
 public class Ledger {
     public record Entry(String time, String vpa, Category category, double amount, String level, boolean paid, String why, boolean emergency) {}
 
