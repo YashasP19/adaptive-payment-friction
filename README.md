@@ -10,9 +10,6 @@ Prototype for a college demo: a system that adapts the amount of friction (check
 | `dataset/` | Datasets (keep large/sensitive data out of git) |
 | `parser/` | Payment/transaction parsing |
 | `friction-policy/` | Logic that decides how much friction to apply |
-| `federated/` | Federated learning components |
-| `study/` | User study materials |
-| `paper/` | Write-up |
 | `docs/` | Documentation |
 
 ## Status
