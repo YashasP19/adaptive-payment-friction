@@ -1,0 +1,19 @@
+.root { -fx-font-family: "System"; -fx-font-size: 14px; -fx-background-color: #f6f7f9; }
+.title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937; }
+.subtle { -fx-text-fill: #6b7280; -fx-font-size: 12px; }
+.card { -fx-background-color: white; -fx-background-radius: 10; -fx-padding: 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2); }
+.step { -fx-background-color: #e8f0fe; -fx-text-fill: #1a56c4; -fx-background-radius: 8; -fx-padding: 8 12; -fx-font-weight: bold; }
+.scenario { -fx-background-color: #eef2ff; -fx-text-fill: #3730a3; -fx-background-radius: 16; -fx-padding: 6 14; -fx-cursor: hand; }
+.scenario:hover { -fx-background-color: #dde3ff; }
+.pay-btn { -fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 10 28; -fx-cursor: hand; }
+.pay-btn:hover { -fx-background-color: #1560c2; }
+.badge { -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 12; -fx-padding: 3 12; }
+.lvl-none { -fx-background-color: #2e9e5b; }
+.lvl-nudge { -fx-background-color: #d9a400; }
+.lvl-pause { -fx-background-color: #e07b00; }
+.lvl-reflect { -fx-background-color: #d33b3b; }
+.ok { -fx-text-fill: #2e9e5b; -fx-font-weight: bold; }
+.bad { -fx-text-fill: #d33b3b; -fx-font-weight: bold; }
+.text-area { -fx-font-family: "Menlo"; -fx-font-size: 12px; }
+.progress-bar { -fx-accent: #1a73e8; }
+.progress-bar.over { -fx-accent: #d33b3b; }
