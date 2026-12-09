@@ -76,17 +76,34 @@ details.dc{margin:12px 0 16px}details.dc summary{font-size:12px;color:var(--mut)
 .rrow{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}.rrow .n{width:70px;font-weight:600}.rrow .b{flex:1;height:8px;background:#e9eeea;border-radius:6px;overflow:hidden}.rrow .b i{display:block;height:100%;background:var(--g2);border-radius:6px}.rrow .v{width:78px;text-align:right;color:var(--mut);font-size:12px}
 .take{background:var(--soft);border:1px solid #cfe6da;color:var(--gd);border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600;margin-top:12px;line-height:1.5}
 .hero.over{background:radial-gradient(circle at 85% 0%,rgba(252,165,165,.3),transparent 55%),linear-gradient(145deg,#a32121,#7f1717 70%,#5c1010)}
+.EMERGENCY{--c:#1d6fd6}
+.scanbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1.5px dashed #9fd2b9;background:var(--soft);color:var(--g);border-radius:18px;padding:15px;font-weight:700;font-size:15px;font-family:inherit;margin-bottom:14px}.scanbtn svg{width:22px;height:22px;stroke:var(--g)}
+.fromqr{display:none;font-size:11px;font-weight:700;color:var(--g);background:var(--soft);border-radius:10px;padding:3px 9px;margin:0 0 10px;width:max-content}.fromqr.on{display:block}
+.pill.emg{color:#1d6fd6;background:#e7f0fc;border-color:#c5dcf7}.pill.emg i{background:#1d6fd6}
+.scanner{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#07120d;z-index:12;display:none;flex-direction:column;align-items:center;color:#fff;padding:20px 20px 30px}.scanner.on{display:flex;animation:fade .25s}
+.scanner .x{align-self:flex-start;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:9px 14px;font-weight:600;font-family:inherit}
+.scanner h3{margin:18px 0 4px;font-size:20px}.scanner p{margin:0 0 18px;color:#9db3a8;font-size:13px}
+.vf{position:relative;width:240px;height:240px;border-radius:24px;background:#0f1f18;display:grid;place-items:center;overflow:hidden}.vf svg{width:190px;height:190px;border-radius:10px;background:#fff;padding:10px}
+.vf .c{position:absolute;width:34px;height:34px;border:4px solid #34d399}.vf .c1{top:10px;left:10px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}.vf .c2{top:10px;right:10px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}.vf .c3{bottom:10px;left:10px;border-right:0;border-top:0;border-radius:0 0 0 14px}.vf .c4{bottom:10px;right:10px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.vf .ln{position:absolute;left:14px;right:14px;height:3px;background:linear-gradient(90deg,transparent,#34d399,transparent);box-shadow:0 0 14px #34d399;animation:scan 2s ease-in-out infinite}@keyframes scan{0%,100%{top:18px}50%{top:218px}}
+.vf.hit{box-shadow:0 0 0 4px #34d399}.scanner .lbl{margin:22px 0 8px;color:#9db3a8}.scanner .chips{width:100%;justify-content:center;flex-wrap:wrap;overflow:visible}.scanner .chip{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.14)}
+.dots{display:flex;gap:14px;justify-content:center;margin:6px 0 18px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #c3cec7;transition:.15s}.dots i.f{background:var(--g);border-color:var(--g);transform:scale(1.1)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 8px}.keys button{border:0;background:#f1f4f2;border-radius:18px;padding:16px 0;font-size:22px;font-weight:600;font-family:inherit;color:var(--tx)}.keys button:active{background:var(--soft)}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid #dfe8e2;border-top-color:var(--g);margin:26px auto;animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.okc{width:84px;height:84px;border-radius:50%;background:var(--g);margin:10px auto 14px;display:grid;place-items:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}.okc svg{width:44px;height:44px;stroke:#fff;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}@keyframes pop{from{transform:scale(0)}}
+.emgb{display:block;width:100%;border:0;background:#e7f0fc;color:#1d6fd6;font-weight:700;font-family:inherit;border-radius:14px;padding:12px;margin-top:10px;font-size:13px}
 </style></head><body>
 <div id="app">
- <div class="top"><div class="who"><div class="av">Y</div><div><small id="greet">Welcome back</small><b>Yashas</b></div></div><div class="pill"><i></i>Smart friction on</div></div>
+ <div class="top"><div class="who"><div class="av">Y</div><div><small id="greet">Welcome back</small><b>Yashas</b></div></div><div class="pill" id="pill"><i></i><span id="pilltxt">Smart friction on</span></div></div>
  <div class="hero">
   <div><div class="lbl">Budget left</div><div class="big" id="left">₹0</div><div class="sub" id="hsub"></div></div>
   <div class="ring" id="hring"><svg width="96" height="96" viewBox="0 0 96 96"><defs><linearGradient id="g1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><circle class="t" cx="48" cy="48" r="42"/><circle class="p" cx="48" cy="48" r="42"/></svg><b id="hpct">0%</b></div>
  </div>
  <main>
   <section class="view on" id="v-pay">
-   <div class="flow"><div><i>1</i>Payment</div><div><i>2</i>Risk check</div><div><i>3</i>Friction</div><div><i>4</i>You decide</div></div>
-   <div class="lbl" style="margin-bottom:4px">Demo scenarios</div>
+   <div class="flow"><div><i>1</i>Scan</div><div><i>2</i>Risk check</div><div><i>3</i>Friction</div><div><i>4</i>UPI PIN</div></div>
+   <button class="scanbtn" id="scanBtn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/></svg>Scan UPI QR (simulated)</button>
+   <div class="lbl" style="margin-bottom:4px">Or load a demo scenario</div>
    <div class="chips">
     <button class="chip" data-s="0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>Late-night food</button>
     <button class="chip" data-s="1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>Rent</button>
@@ -98,6 +115,7 @@ details.dc{margin:12px 0 16px}details.dc summary{font-size:12px;color:var(--mut)
     <div class="amt"><span>₹</span><input id="amount" inputmode="decimal" placeholder="0"></div>
     <div class="quick"><button data-q="100">+100</button><button data-q="250">+250</button><button data-q="500">+500</button><button data-q="1000">+1000</button></div>
     <div class="chips pyr" id="payees"></div>
+    <div class="fromqr" id="fromqr">✓ Payee filled from scanned QR</div>
     <div class="payee"><div class="pa" id="pav">?</div><input id="vpa" placeholder="Pay to  ·  swiggy@icici" autocapitalize="none" autocomplete="off"></div>
     <details class="dc"><summary id="dsum">Category &amp; time · auto-detected</summary><div class="two"><div><div class="lbl">Category</div><select id="cat"></select></div><div><div class="lbl">Hour (0–23)</div><input id="hour" type="number" min="0" max="23"></div></div></details>
     <button class="pay" id="payBtn">Pay securely</button>
@@ -126,6 +144,8 @@ details.dc{margin:12px 0 16px}details.dc summary{font-size:12px;color:var(--mut)
   <section class="view" id="v-set">
    <div class="card"><div class="lbl">Monthly discretionary budget (₹)</div><div class="field"><input id="budget" inputmode="numeric"></div>
     <div class="lbl">Essential categories · no friction</div><div id="ess"></div>
+    <div class="check" style="margin-top:6px;border-top:1px solid var(--line)"><span>Emergency mode</span><input type="checkbox" id="emg"></div>
+    <div class="sub" style="max-width:none;margin-top:6px">Pauses all friction and budget limits until you switch it off. Emergency payments are logged but don't count against your budget.</div>
     <button class="pay" id="saveSet" style="margin-top:18px">Save settings</button><button class="ghost" id="reset" style="width:100%">Reset demo data</button></div>
   </section>
  </main>
@@ -136,6 +156,9 @@ details.dc{margin:12px 0 16px}details.dc summary{font-size:12px;color:var(--mut)
   <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.5-2-3.4-2.3.9a7 7 0 00-1.7-1L14.5 3h-4l-.4 2.5a7 7 0 00-1.7 1l-2.3-.9-2 3.4 2 1.5a7 7 0 000 2l-2 1.5 2 3.4 2.3-.9a7 7 0 001.7 1l.4 2.5h4l.4-2.5a7 7 0 001.7-1l2.3.9 2-3.4-2-1.5c.1-.3.1-.7.1-1z"/></svg>Settings</button>
  </nav>
 </div>
+<div class="scanner" id="scanner"><button class="x" id="scanX">✕ Close</button><h3>Scan any UPI QR</h3><p>Point the camera at a merchant or friend's QR</p>
+ <div class="vf" id="vf"><svg id="qr" viewBox="0 0 25 25"></svg><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><div class="ln"></div></div>
+ <div class="lbl">Simulate scanning a QR for</div><div class="chips" id="qrs"></div></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"><div class="grab"></div><div class="sh" id="mh"></div><div class="sb" id="mb"></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -158,7 +181,7 @@ $("#ess").innerHTML=CATS.map(c=>`<label class="check">${c[0]+c.slice(1).toLowerC
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
 function form(){return{vpa:$("#vpa").value.trim(),amount:parseFloat($("#amount").value)||0,hour:parseInt($("#hour").value)||0,category:$("#cat").value,paid:true}}
 function drawImpact(s){
- const real=s.entries.filter(e=>e.why!=="seeded"),pr=real.filter(e=>e.level!=="NONE"),ca=pr.filter(e=>!e.paid);
+ const real=s.entries.filter(e=>e.why!=="seeded"),pr=real.filter(e=>e.level!=="NONE"&&e.level!=="EMERGENCY"),ca=pr.filter(e=>!e.paid);
  $("#i-saved").textContent=inr(ca.reduce((a,e)=>a+e.amount,0));$("#i-prompts").textContent=pr.length;$("#i-canc").textContent=ca.length;
  $("#i-ess").textContent=real.filter(e=>s.essentials.includes(e.category)&&e.level!=="NONE").length;
  $("#resp").innerHTML=pr.length?["NUDGE","PAUSE","REFLECT"].map(l=>{const a=pr.filter(e=>e.level===l),c=a.filter(e=>!e.paid).length;return a.length?`<div class="rrow"><span class="n"><span class="badge ${l}" style="font-size:9px;padding:2px 8px">${l}</span></span><span class="b"><i style="width:${c/a.length*100}%"></i></span><span class="v">${c}/${a.length} cancelled</span></div>`:""}).join(""):'<div class="empty">Make a few payments to see how you respond to friction.</div>';
@@ -172,10 +195,41 @@ function drawState(s){
  $("#hring").className="ring"+(u>1?" over":"");$("#hring .p").style.strokeDashoffset=264*(1-Math.min(1,u));$("#hpct").textContent=Math.round(u*100)+"%";
  $("#hsub").textContent=`${inr(s.used)} of ${inr(s.budget)} used · today ${inr(s.today)}`;
  $("#s-today").textContent=inr(s.today);$("#s-week").textContent=inr(s.week);$("#s-left").textContent=inr(s.left);
- $("#txs").innerHTML=s.entries.filter(e=>e.why!=="seeded").map(e=>`<div class="tx ${e.paid?"":"x"}"><div class="pa">${e.vpa[0]}</div><div class="m"><b>${e.vpa.split("@")[0]}</b><span class="badge ${e.level}">${e.level}</span><small>${e.paid?"Paid":"Cancelled"} · ${e.category} · ${e.why}</small></div><div class="a">${inr(e.amount)}</div></div>`).join("")||'<div class="empty">No payments yet — make one from the Pay tab.</div>';
+ $("#txs").innerHTML=s.entries.filter(e=>e.why!=="seeded").map(e=>`<div class="tx ${e.paid?"":"x"}"><div class="pa">${e.vpa[0]}</div><div class="m"><b>${e.vpa.split("@")[0]}</b><span class="badge ${e.level}">${e.level}</span><small>${e.paid?"Paid":"Cancelled"} · ${e.category} · ${e.why}</small></div><div class="a">${inr(e.amount)}</div></div>`).join("")||'<div class="empty">No payments yet. Every payment you make is recorded here automatically — no typing.</div>';
  drawImpact(s);
+ $("#emg").checked=s.emergencyMode;$("#pill").classList.toggle("emg",s.emergencyMode);$("#pilltxt").textContent=s.emergencyMode?"Emergency mode · restrictions paused":"Smart friction on";
  $("#budget").value=s.budget;document.querySelectorAll("#ess input").forEach(c=>c.checked=s.essentials.includes(c.value));
 }
+function qrSvg(seed){let h=0;for(const ch of seed)h=(h*31+ch.charCodeAt(0))>>>0;let o="",n=25;const r=()=>(h=(h*1664525+1013904223)>>>0,h/4294967296);
+ const eye=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#0e1f17"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0e1f17"/>`;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const inEye=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!inEye&&r()>.5)o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0e1f17"/>`}
+ $("#qr").innerHTML=o+eye(0,0)+eye(18,0)+eye(0,18)}
+function openScanner(){qrSvg("scan"+Date.now());$("#vf").classList.remove("hit");$("#scanner").classList.add("on")}
+$("#qrs").innerHTML=PAYEES.map(p=>`<button class="chip" data-v="${p[1]}" data-n="${p[0]}">${p[0]}</button>`).join("");
+$("#scanBtn").onclick=openScanner;$("#scanX").onclick=()=>$("#scanner").classList.remove("on");
+document.querySelectorAll("#qrs .chip").forEach(b=>b.onclick=()=>{qrSvg(b.dataset.v);$("#vf").classList.add("hit");
+ setTimeout(()=>{$("#scanner").classList.remove("on");$("#vpa").value=b.dataset.v;$("#amount").value="";$("#cat").value="";delete $("#cat").dataset.auto;
+  $("#fromqr").classList.add("on");$("#step").textContent="QR scanned — now enter the amount";preview();$("#amount").focus();toast("QR scanned · "+b.dataset.n)},650)});
+$("#vpa").addEventListener("input",()=>$("#fromqr").classList.remove("on"));
+
+function showPin(f){
+ clearInterval(timer);let pin="";$("#sheet").className="sheet NONE";
+ $("#mh").innerHTML=`<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h2>Enter UPI PIN</h2><p>Authorise <b>${inr(f.amount)}</b> to <b>${f.vpa}</b><br><span style="font-size:11px">Simulated — enter any 4 digits</span></p>`;
+ $("#mb").innerHTML=`<div class="dots">${"<i></i>".repeat(4)}</div><div class="keys">${[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(k=>`<button data-k="${k}" ${k===""?"disabled style='visibility:hidden'":""}>${k}</button>`).join("")}</div>`;
+ $("#modal").classList.add("on");
+ const dots=()=>document.querySelectorAll(".dots i").forEach((d,i)=>d.classList.toggle("f",i<pin.length));
+ document.querySelectorAll(".keys button").forEach(b=>b.onclick=async()=>{
+  const k=b.dataset.k;if(k==="⌫")pin=pin.slice(0,-1);else if(k!==""&&pin.length<4)pin+=k;dots();
+  if(pin.length===4){$("#mb").innerHTML='<div class="spin"></div><div class="cdl">Processing…</div>';
+   const [s]=await Promise.all([api("pay",{...f,paid:true}),new Promise(r=>setTimeout(r,1100))]);drawState(s);
+   $("#mh").innerHTML=`<div class="okc"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>${f.emergency||s.emergencyMode?"Emergency payment sent":"Payment successful"}</h2><p><b>${inr(f.amount)}</b> to <b>${f.vpa}</b></p>`;
+   $("#mb").innerHTML=`<div class="why"><div class="reasons"><div>Recorded automatically in Activity — no manual entry</div><div>${f.emergency||s.emergencyMode?"Not counted against your budget":"Budget updated: "+inr(Math.max(0,s.left))+" left"}</div></div></div><div class="acts"><button class="go" id="done">Done</button></div>`;
+   $("#done").onclick=()=>{$("#modal").classList.remove("on");$("#step").textContent="Open Activity or Insights to see this payment";$("#amount").value="";$("#fromqr").classList.remove("on");preview()}}});
+}
+function toPin(em){const f=form();f.emergency=em;showPin(f)}
+async function saveSettings(){drawState(await api("settings",{budget:parseFloat($("#budget").value),essentials:[...document.querySelectorAll("#ess input:checked")].map(c=>c.value),emergency:$("#emg").checked}))}
+$("#emg").onchange=async()=>{await saveSettings();toast($("#emg").checked?"Emergency mode on — restrictions paused":"Emergency mode off");preview()};
+
 async function refresh(){drawState(await api("state"))}
 function gauge(level,score){const m=$("#pmeter");m.style.strokeDashoffset=157*(1-score);m.style.stroke=COL[level]||"#15803d"}
 async function preview(){
@@ -207,16 +261,16 @@ async function finish(paid){
 $("#payBtn").onclick=async()=>{
  const f=form();if(!f.amount||!f.vpa){toast("Enter payee and amount");return}
  const d=await api("preview",f),why=`<div class="why"><div class="lbl">Why you're seeing this</div><div class="reasons">${d.reasons.map(r=>`<div>${r}</div>`).join("")}</div></div>`;
- if(d.level==="NONE"){return finish(true)}
+ if(d.level==="NONE"){return toPin(false)}
  const T={NUDGE:["Quick check","Just making sure this is intentional."],PAUSE:["Take a moment","A short pause before you pay."],REFLECT:["Let's reflect","Take a second to think this through."]}[d.level];
  $("#sheet").className="sheet "+d.level;
  $("#mh").innerHTML=`<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[d.level]}</svg></div><h2>${T[0]}</h2><p>${T[1]} <b>${inr(f.amount)}</b> to <b>${f.vpa}</b></p>`;
  let body="";
  if(d.level==="REFLECT")body+=`<label class="opt">Yes — I planned this / I need it</label><label class="opt">No — it's more of an impulse</label>`;
  if(d.level==="PAUSE")body+=`<div class="cd" id="cd">5</div><div class="cdl" id="cdl">Take a breath…</div>`;
- body+=`${why}<div class="acts"><button class="no" id="mc">Cancel</button><button class="go" id="mg">Pay anyway</button></div>`;
+ body+=`${why}<div class="acts"><button class="no" id="mc">Cancel</button><button class="go" id="mg">Pay anyway</button></div><button class="emgb" id="me">This is an emergency — skip restrictions</button>`;
  $("#mb").innerHTML=body;$("#modal").classList.add("on");
- const go=$("#mg");$("#mc").onclick=()=>{clearInterval(timer);finish(false)};go.onclick=()=>{clearInterval(timer);finish(true)};
+ const go=$("#mg");$("#mc").onclick=()=>{clearInterval(timer);finish(false)};go.onclick=()=>{clearInterval(timer);toPin(false)};$("#me").onclick=()=>{clearInterval(timer);toPin(true)};
  if(d.level==="PAUSE"){go.disabled=true;let n=5;clearInterval(timer);timer=setInterval(()=>{n--;if(n<=0){clearInterval(timer);$("#cd").textContent="✓";$("#cdl").textContent="You can continue now";go.disabled=false}else $("#cd").textContent=n},1000)}
  if(d.level==="REFLECT"){go.disabled=true;document.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));o.classList.add("sel");go.disabled=false})}
 };
@@ -224,7 +278,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));
  if(b.dataset.v==="sum")refresh();if(b.dataset.v==="ins")chart();window.scrollTo(0,0)});
-$("#saveSet").onclick=async()=>{drawState(await api("settings",{budget:parseFloat($("#budget").value),essentials:[...document.querySelectorAll("#ess input:checked")].map(c=>c.value)}));toast("Settings saved");preview()};
+$("#saveSet").onclick=async()=>{await saveSettings();toast("Settings saved");preview()};
 $("#reset").onclick=async()=>{drawState(await api("reset",{}));toast("Demo data reset");preview()};
 
 async function chart(){
