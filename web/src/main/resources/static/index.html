@@ -28,7 +28,7 @@ main{position:relative;padding:14px 16px 120px}
 .chip{white-space:nowrap;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--tx);border-radius:16px;padding:10px 14px;font-weight:600;font-size:13px;font-family:inherit;transition:.2s;box-shadow:0 1px 2px rgba(14,31,23,.04)}
 .chip svg{width:16px;height:16px;stroke:var(--g)}.chip:active{transform:scale(.96);background:var(--soft)}
 .amt{display:flex;justify-content:center;align-items:baseline;font-size:54px;font-weight:800;letter-spacing:-.03em;margin:8px 0 6px}
-.amt span{color:#a3b0a8;font-size:34px;margin-right:4px;font-weight:600}.amt input{border:0;background:transparent;font:inherit;width:190px;text-align:center;outline:0;color:var(--tx);margin:0;padding:0;caret-color:var(--g2)}
+.amt span{color:#a3b0a8;font-size:34px;margin-right:4px;font-weight:600}.amt input{border:0;background:transparent;font:inherit;width:2ch;min-width:1.2ch;text-align:center;outline:0;color:var(--tx);margin:0;padding:0;caret-color:var(--g2)}
 .quick{display:flex;gap:8px;justify-content:center;margin-bottom:16px}.quick button{border:1px solid var(--line);background:#fff;color:var(--mut);border-radius:12px;padding:7px 13px;font-size:12px;font-weight:600;font-family:inherit}.quick button:active{color:var(--g);border-color:var(--g2);background:var(--soft)}
 .payee{display:flex;align-items:center;gap:12px;background:#f7f9f7;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
 .payee .pa{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--g);text-transform:uppercase}
@@ -247,13 +247,13 @@ $("#emg").onchange=async()=>{await saveSettings();toast($("#emg").checked?"Emerg
 async function refresh(){drawState(await api("state"))}
 function gauge(level,score){const m=$("#pmeter");m.style.strokeDashoffset=157*(1-score);m.style.stroke=COL[level]||"#15803d"}
 async function preview(){
- const f=form();$("#pav").textContent=(f.vpa[0]||"?");
+ const f=form();$("#pav").textContent=(f.vpa[0]||"?");$("#amount").style.width=Math.max(1.2,$("#amount").value.length+0.4)+"ch";
  if(!f.amount||!f.vpa){$("#pbadge").className="badge NONE";$("#pbadge").textContent="—";gauge("NONE",0);$("#pscore").textContent="–";$("#preasons").textContent="Enter payee and amount to see the friction level.";return}
  const d=await api("preview",f);last=d;
  $("#pbadge").className="badge "+d.level;$("#pbadge").textContent=d.level;$("#pscore").textContent=d.score.toFixed(2);gauge(d.level,d.score);
  $("#preasons").innerHTML=d.reasons.map(r=>`<div>${r}</div>`).join("");
  if(!$("#cat").value||$("#cat").dataset.auto){$("#cat").value=d.category;$("#cat").dataset.auto="1"}
- $("#dsum").innerHTML="Category: "+d.category.toLowerCase()+" · hour "+f.hour+" ▾"
+ $("#dsum").innerHTML="Category: "+d.category.toLowerCase()+" · hour "+f.hour
 }
 ["amount","vpa","hour"].forEach(i=>$("#"+i).addEventListener("input",()=>{if(i==="vpa")$("#cat").value="";delete $("#cat").dataset.auto;preview()}));
 $("#cat").addEventListener("change",()=>{delete $("#cat").dataset.auto;preview()});
