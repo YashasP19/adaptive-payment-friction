@@ -29,7 +29,8 @@ public class Main extends Application {
     private final Label stepBanner = new Label("Step 1: pick a demo scenario below (or type your own payment), then press Pay.");
     private final Label badge = new Label("-"), riskText = new Label(), reasons = new Label();
     private final ProgressBar riskBar = new ProgressBar(0), budgetBar = new ProgressBar(0);
-    private final Label budgetLabel = new Label();
+    private final Label budgetLabel = new Label(), heroBig = new Label(), heroSub = new Label();
+    private final ProgressBar heroBar = new ProgressBar(0);
 
     @Override
     public void start(Stage stage) {
@@ -44,10 +45,17 @@ public class Main extends Application {
         amount.textProperty().addListener((o, a, b) -> preview());
         category.valueProperty().addListener((o, a, b) -> preview());
         hour.valueProperty().addListener((o, a, b) -> preview());
-        Scene scene = new Scene(tabs, 700, 760);
+        tabs.setSide(javafx.geometry.Side.BOTTOM);
+        Label hi = new Label("Hi Yashas  \u00B7  Budget left this month"); hi.getStyleClass().add("hero-hi");
+        Label shield = new Label("\uD83D\uDEE1 Smart friction ON"); shield.getStyleClass().add("shield");
+        heroBig.getStyleClass().add("hero-big"); heroSub.getStyleClass().add("hero-sub");
+        heroBar.setPrefWidth(Double.MAX_VALUE);
+        VBox hero = new VBox(6, new HBox(10, hi, shield), heroBig, heroBar, heroSub); hero.getStyleClass().add("hero");
+        BorderPane rootPane = new BorderPane(tabs); rootPane.setTop(hero);
+        Scene scene = new Scene(rootPane, 440, 860);
         scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
         stage.setScene(scene);
-        stage.setTitle("Adaptive Payment Friction - prototype (simulated, no real payments)");
+        stage.setTitle("Adaptive Pay - prototype (simulated, no real payments)");
         stage.show();
         refresh();
         preview();
@@ -56,40 +64,41 @@ public class Main extends Application {
     private static Tab tab(String t, javafx.scene.Node n) { Tab x = new Tab(t, n); x.setClosable(false); return x; }
 
     private Pane payPane() {
-        Label title = new Label("Pay (simulated UPI - no real money)"); title.getStyleClass().add("title");
         stepBanner.getStyleClass().add("step"); stepBanner.setWrapText(true);
+        Label demo = new Label("TRY A SCENARIO"); demo.getStyleClass().add("subtle");
+        HBox chips = new HBox(8, chip("\uD83C\uDF19 Late-night food", 0), chip("\uD83C\uDFE0 Rent", 1), chip("\uD83D\uDECD Repeated buys", 2));
 
-        Label demo = new Label("Demo scenarios:"); demo.getStyleClass().add("subtle");
-        Button b1 = chip("Late-night food order", 0), b2 = chip("Essential rent", 1), b3 = chip("Repeated small buys", 2);
-        HBox chips = new HBox(8, demo, b1, b2, b3);
-
-        GridPane g = new GridPane(); g.setHgap(10); g.setVgap(10);
-        g.addRow(0, new Label("Payee VPA"), vpa);
-        g.addRow(1, new Label("Amount (INR)"), amount);
-        g.addRow(2, new Label("Category"), category);
-        g.addRow(3, new Label("Simulated hour"), hour);
-        vpa.setPromptText("e.g. swiggy@icici"); amount.setPromptText("e.g. 450");
-        vpa.setPrefWidth(360);
-        Button pay = new Button("Pay"); pay.getStyleClass().add("pay-btn"); pay.setDefaultButton(true); pay.setOnAction(e -> onPay());
-        g.add(pay, 1, 4);
-        VBox form = new VBox(10, g); form.getStyleClass().add("card");
+        Label rupee = new Label("\u20B9"); rupee.getStyleClass().add("rupee");
+        amount.getStyleClass().add("amount-field"); amount.setPromptText("0");
+        HBox amt = new HBox(4, rupee, amount); amt.setAlignment(javafx.geometry.Pos.CENTER);
+        vpa.setPromptText("Pay to  (e.g. swiggy@icici)");
+        hour.setPrefWidth(90); category.setPrefWidth(150);
+        HBox row = new HBox(10, labeled("Category", category), labeled("Time (hour)", hour));
+        Button pay = new Button("Pay securely"); pay.getStyleClass().add("pay-btn"); pay.setMaxWidth(Double.MAX_VALUE);
+        pay.setDefaultButton(true); pay.setOnAction(e -> onPay());
+        VBox form = new VBox(12, amt, vpa, row, pay); form.getStyleClass().add("card");
 
         badge.getStyleClass().add("badge");
-        Label riskTitle = new Label("Friction preview (updates as you type)"); riskTitle.getStyleClass().add("subtle");
-        riskBar.setPrefWidth(300);
+        Label riskTitle = new Label("WHY THIS FRICTION?"); riskTitle.getStyleClass().add("subtle");
+        riskBar.setMaxWidth(Double.MAX_VALUE);
         reasons.setWrapText(true);
         VBox card = new VBox(8, riskTitle, new HBox(12, badge, riskText), riskBar, reasons); card.getStyleClass().add("card");
 
-        sms.setPromptText("Paste a UPI SMS, e.g. Rs.450 debited ... to VPA swiggy@icici");
-        Button parse = new Button("Fill form from SMS"); parse.setOnAction(e -> fromSms());
-        VBox smsBox = new VBox(6, new Label("Parser demo"), sms, parse); smsBox.getStyleClass().add("card");
+        sms.setPromptText("Paste a UPI SMS...");
+        Button parse = new Button("Read SMS"); parse.setOnAction(e -> fromSms());
+        VBox smsBox = new VBox(6, new Label("Parser demo"), new HBox(8, sms, parse)); smsBox.getStyleClass().add("card");
+        HBox.setHgrow(sms, Priority.ALWAYS);
 
         status.getStyleClass().add("subtle"); status.setWrapText(true);
-        VBox v = new VBox(12, title, stepBanner, chips, form, card, smsBox, status, log);
+        log.setPrefRowCount(6);
+        TitledPane logPane = new TitledPane("Decision log", log); logPane.setExpanded(false);
+        VBox v = new VBox(12, stepBanner, demo, chips, form, card, smsBox, status, logPane);
         v.setPadding(new Insets(16));
-        VBox.setVgrow(log, Priority.ALWAYS);
-        return v;
+        ScrollPane sp = new ScrollPane(v); sp.setFitToWidth(true);
+        return new StackPane(sp);
     }
+
+    private VBox labeled(String t, javafx.scene.Node n) { Label l = new Label(t); l.getStyleClass().add("subtle"); return new VBox(4, l, n); }
 
     private Button chip(String text, int n) {
         Button b = new Button(text); b.getStyleClass().add("scenario"); b.setOnAction(e -> scenario(n)); return b;
@@ -157,6 +166,8 @@ public class Main extends Application {
         Dialog<Boolean> dlg = new Dialog<>();
         dlg.getDialogPane().getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
         dlg.setTitle("Before you pay");
+        dlg.setHeaderText(switch (d.level()) { case NUDGE -> "\uD83D\uDC40 Quick check"; case PAUSE -> "\u23F3 Take a moment"; default -> "\uD83E\uDD14 Let's reflect"; });
+        dlg.getDialogPane().getStyleClass().add("p-" + d.level().name().toLowerCase());
         ButtonType go = new ButtonType("Pay anyway", ButtonBar.ButtonData.OK_DONE);
         ButtonType stop = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
         dlg.getDialogPane().getButtonTypes().addAll(go, stop);
@@ -254,6 +265,10 @@ public class Main extends Application {
         summary.setText(String.format("Spent today:   INR %.0f%nSpent (7 days): INR %.0f%nBudget (30 days): INR %.0f%nBudget left:   INR %.0f",
                 ledger.spentToday(now), ledger.spentWeek(now), ledger.budget, ledger.budgetLeft(now)));
         double used = ledger.spentPeriod(now) / ledger.budget;
+        heroBig.setText(String.format("\u20B9%,.0f", Math.max(0, ledger.budgetLeft(now))));
+        heroBar.setProgress(Math.min(1, used));
+        heroBar.getStyleClass().remove("over"); if (used > 1) heroBar.getStyleClass().add("over");
+        heroSub.setText(String.format("%.0f%% of \u20B9%,.0f budget used  \u00B7  today \u20B9%,.0f", used * 100, ledger.budget, ledger.spentToday(now)));
         budgetBar.setProgress(Math.min(1, used));
         budgetBar.getStyleClass().remove("over");
         if (used > 1) budgetBar.getStyleClass().add("over");
